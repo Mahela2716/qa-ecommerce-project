@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
 
@@ -25,8 +25,26 @@ def get_products():
 
 @app.get("/products/{product_id}")
 def get_product(product_id: int):
-    return {
-        "product_id": product_id,
-        "name": "iPhone 16",
-        "price": 250000
-    } 
+
+    if product_id == 1:
+        return {
+            "product_id": 1,
+            "name": "iPhone 16",
+            "price": 250000
+        }
+
+    elif product_id == 2:
+        return {
+            "product_id": 2,
+            "name": "Samsung S25",
+            "price": 200000
+        }
+
+    else:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
+
+
+
